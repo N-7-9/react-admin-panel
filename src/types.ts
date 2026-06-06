@@ -40,7 +40,6 @@ export interface Device {
   roomId: string
   type: DeviceType
   status: DeviceStatus
-  // 按 type 区分负载数据
   state: LightState | ThermostatState | BlindState | Record<string, never>
   power: number             // 当前功率 W
 }
@@ -61,14 +60,47 @@ export interface SensorSample {
   humidity: number
 }
 
+/* ===== 场景联动 ===== */
+
+export type SceneId = 'away' | 'home' | 'sleep' | 'movie'
+
+export interface ScenePreset {
+  id: SceneId
+  name: string
+  icon: string
+  description: string
+  /** 每个设备的 target 状态 */
+  targets: Record<string, Partial<LightState | ThermostatState | BlindState>>
+}
+
+/* ===== 定时任务 ===== */
+
+export interface ScheduleTask {
+  id: string
+  label: string
+  hour: number
+  minute: number
+  days: number[]       // 0=Sun, 1=Mon, ...
+  deviceId: string
+  action: 'toggle_on' | 'toggle_off' | { type: 'set_brightness'; value: number } | { type: 'set_position'; value: number }
+  enabled: boolean
+}
+
+/* ===== 视图路由 ===== */
+
+export type AppView = 'overview' | 'scenes' | 'schedules' | 'voice' | string
+
 /* ===== 全局状态 ===== */
 
 export interface SmartHomeState {
   rooms: Room[]
   devices: Device[]
-  sensorHistory: Record<string, SensorSample[]>   // deviceId → 60s 滑动窗口
+  sensorHistory: Record<string, SensorSample[]>
   selectedRoom: string | null
   selectedDevice: string | null
+  currentView: AppView
+  scenes: ScenePreset[]
+  schedules: ScheduleTask[]
 }
 
 /* ===== Action ===== */
@@ -83,3 +115,11 @@ export type DeviceAction =
   | { type: 'SENSOR_UPDATE'; deviceId: string; temperature: number; humidity: number }
   | { type: 'SELECT_ROOM'; roomId: string | null }
   | { type: 'SELECT_DEVICE'; deviceId: string | null }
+  | { type: 'SET_VIEW'; view: AppView }
+  // 场景
+  | { type: 'APPLY_SCENE'; sceneId: SceneId }
+  // 定时
+  | { type: 'ADD_SCHEDULE'; task: ScheduleTask }
+  | { type: 'REMOVE_SCHEDULE'; taskId: string }
+  | { type: 'TOGGLE_SCHEDULE'; taskId: string }
+  | { type: 'EXECUTE_SCHEDULE'; taskId: string }

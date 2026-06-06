@@ -1,16 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
         surface: {
-          50:  '#f8fafc',
-          100: '#1e293b',
-          200: '#1a1f2e',
-          300: '#151923',
-          400: '#0f1219',
+          50:  'var(--surface-50)',
+          100: 'var(--surface-100)',
+          200: 'var(--surface-200)',
+          300: 'var(--surface-300)',
+          400: 'var(--surface-400)',
         },
+        text: {
+          primary: 'var(--text-primary)',
+          dim:     'var(--text-dim)',
+          muted:   'var(--text-muted)',
+        },
+        border: 'var(--border)',
         accent: {
           blue:   '#38bdf8',
           cyan:   '#22d3ee',

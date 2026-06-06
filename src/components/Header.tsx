@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import { useHome } from '../context/DeviceContext'
 import { useClock } from '../hooks/useSimulatedMqtt'
 import type { Device } from '../types'
@@ -10,7 +11,8 @@ export default function Header() {
   const totalPower = state.devices.reduce((s, d) => s + d.power, 0)
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-white/5 bg-surface-300/80 px-6 backdrop-blur-md">
+    <header className="flex h-16 items-center justify-between border-b px-6 backdrop-blur-md"
+      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-300)' }}>
       {/* 左侧 Logo */}
       <div className="flex items-center gap-3">
         <span className="text-2xl">🏠</span>
@@ -29,21 +31,43 @@ export default function Header() {
         <StatusItem label="室温" value={`${getAvgTemp(state.devices)}°C`} color="text-cyan-400" />
       </div>
 
-      {/* 右侧时钟 */}
-      <div className="text-right">
-        <div className="font-mono text-sm tracking-wider text-gray-200">{clock.time}</div>
-        <div className="font-mono text-xs text-gray-500">
-          {clock.date} 周{clock.dayOfWeek}
+      {/* 右侧：主题切换 + 时钟 */}
+      <div className="flex items-center gap-4">
+        <ThemeToggle />
+        <div className="text-right">
+          <div className="font-mono text-sm tracking-wider" style={{ color: 'var(--text-primary)' }}>{clock.time}</div>
+          <div className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
+            {clock.date} 周{clock.dayOfWeek}
+          </div>
         </div>
       </div>
     </header>
   )
 }
 
+function ThemeToggle() {
+  const [isLight, setIsLight] = useState(() => localStorage.getItem('theme') === 'light')
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('light', isLight)
+    localStorage.setItem('theme', isLight ? 'light' : 'dark')
+  }, [isLight])
+
+  return (
+    <button
+      onClick={() => setIsLight((v) => !v)}
+      className="flex h-8 w-8 items-center justify-center rounded-lg transition-all hover:bg-white/10"
+      title="切换主题"
+    >
+      {isLight ? '🌙' : '☀️'}
+    </button>
+  )
+}
+
 function StatusItem({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <div className="text-center">
-      <div className="text-xs text-gray-500">{label}</div>
+      <div className="text-xs" style={{ color: 'var(--text-muted)' }}>{label}</div>
       <div className={`text-sm font-semibold tabular-nums ${color}`}>{value}</div>
     </div>
   )

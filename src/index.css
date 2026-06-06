@@ -2,14 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== 主题变量 ===== */
+:root {
+  --surface-50:  #f8fafc;
+  --surface-100: #1e293b;
+  --surface-200: #1a1f2e;
+  --surface-300: #151923;
+  --surface-400: #0f1219;
+  --text-primary: #f3f4f6;
+  --text-dim:     #9ca3af;
+  --text-muted:   #6b7280;
+  --border:       rgba(255,255,255,0.05);
+  --scrollbar:    #334155;
+  --scrollbar-hover: #475569;
+}
+
+.light {
+  --surface-50:  #f8fafc;
+  --surface-100: #f1f5f9;
+  --surface-200: #ffffff;
+  --surface-300: #f8fafc;
+  --surface-400: #f1f5f9;
+  --text-primary: #1e293b;
+  --text-dim:     #64748b;
+  --text-muted:   #94a3b8;
+  --border:       rgba(0,0,0,0.08);
+  --scrollbar:    #cbd5e1;
+  --scrollbar-hover: #94a3b8;
+}
+
+/* ===== 基础样式 ===== */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
 /* ===== 滚动条 ===== */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #475569; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
 
 /* ===== 全局过渡 ===== */
-* { transition: background-color 0.15s ease, border-color 0.15s ease; }
+* { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
 
 /* ===== Range slider 重写 ===== */
 input[type='range'] {
@@ -38,19 +73,23 @@ input[type='range']::-moz-range-thumb {
   border: none;
 }
 
-/* ===== 设备卡片微交互 ===== */
+/* ===== 设备卡片 ===== */
 .device-card {
-  @apply rounded-xl border border-gray-700/40 bg-surface-200/80 p-4 backdrop-blur-sm
-         transition-all duration-200;
+  @apply rounded-xl border p-4 backdrop-blur-sm transition-all duration-200;
+  background-color: var(--bg-card);
+  border-color: rgba(128,128,128,0.15);
 }
 .device-card:hover {
-  @apply border-gray-600/60 shadow-lg shadow-black/20;
+  border-color: rgba(128,128,128,0.3);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
   transform: translateY(-1px);
 }
 
 /* ===== 玻璃面板 ===== */
 .glass-panel {
-  @apply rounded-2xl border border-white/5 bg-surface-100/40 backdrop-blur-md;
+  @apply rounded-2xl border backdrop-blur-md;
+  background-color: var(--bg-glass);
+  border-color: var(--border);
 }
 
 /* ===== 实时指示脉冲 ===== */
