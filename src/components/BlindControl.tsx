@@ -8,11 +8,14 @@ export default function BlindControl({ device }: { device: Device }) {
   return (
     <div className={`device-card ${!device.status ? 'opacity-60' : ''}`}>
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <div
+          className="flex cursor-pointer items-center gap-3"
+          onClick={() => dispatch({ type: 'SELECT_DEVICE', deviceId: device.id })}
+        >
           <span className="text-xl">🪟</span>
           <div>
-            <div className="text-sm font-medium text-gray-200">{device.name}</div>
-            <div className="text-xs text-gray-500">开合 {state.position}%</div>
+            <div className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{device.name}</div>
+            <div className="text-xs" style={{ color: 'var(--text-muted)' }}>开合 {state.position}%</div>
           </div>
         </div>
         <span className={device.status === 'online' ? 'dot-online' : 'dot-offline'} />

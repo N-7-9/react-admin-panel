@@ -9,10 +9,13 @@ export default function LightControl({ device }: { device: Device }) {
     <div className={`device-card ${!device.status || !state.on ? 'opacity-60' : ''}`}>
       {/* 顶栏：名称 + 开关 */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <div
+          className="flex cursor-pointer items-center gap-3"
+          onClick={() => dispatch({ type: 'SELECT_DEVICE', deviceId: device.id })}
+        >
           <span className="text-xl">{state.on ? '💡' : '🔅'}</span>
           <div>
-            <div className="text-sm font-medium text-gray-200">{device.name}</div>
+            <div className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{device.name}</div>
             <div className="text-xs text-gray-500">
               色温 {state.colorTemp}K · {state.brightness}%
             </div>

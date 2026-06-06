@@ -1,6 +1,6 @@
 import { useHome } from '../context/DeviceContext'
 
-export default function Sidebar() {
+export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { state, dispatch } = useHome()
   const cv = state.currentView
 

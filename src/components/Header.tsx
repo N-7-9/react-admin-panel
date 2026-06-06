@@ -3,7 +3,7 @@ import { useHome } from '../context/DeviceContext'
 import { useClock } from '../hooks/useSimulatedMqtt'
 import type { Device } from '../types'
 
-export default function Header() {
+export default function Header({ onMenuToggle }: { onMenuToggle?: () => void }) {
   const { state } = useHome()
   const clock = useClock()
   const online = state.devices.filter((d) => d.status === 'online').length
@@ -15,11 +15,21 @@ export default function Header() {
       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-300)' }}>
       {/* 左侧 Logo */}
       <div className="flex items-center gap-3">
+        {/* 汉堡按钮（移动端） */}
+        <button
+          onClick={onMenuToggle}
+          className="flex h-9 w-9 items-center justify-center rounded-lg transition-all hover:bg-white/10 md:hidden"
+          style={{ color: 'var(--text-dim)' }}
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M3 5h14M3 10h14M3 15h14" />
+          </svg>
+        </button>
         <span className="text-2xl">🏠</span>
         <h1 className="text-lg font-semibold tracking-tight">
           Home<span className="text-accent-blue">Link</span>
         </h1>
-        <span className="ml-2 rounded-full bg-accent-blue/10 px-2.5 py-0.5 text-xs text-accent-blue">
+        <span className="ml-2 hidden rounded-full bg-accent-blue/10 px-2.5 py-0.5 text-xs text-accent-blue sm:inline">
           v1.0
         </span>
       </div>

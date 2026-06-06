@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
 import { useHome } from '../context/DeviceContext'
+import { useDeviceActions } from '../hooks/useDeviceActions'
 
 export default function ScenePanel() {
-  const { state, dispatch } = useHome()
+  const { state } = useHome()
+  const act = useDeviceActions()
 
   return (
     <div className="animate-fade-in">
@@ -22,7 +24,7 @@ export default function ScenePanel() {
             transition={{ delay: i * 0.08 }}
           >
             <button
-              onClick={() => dispatch({ type: 'APPLY_SCENE', sceneId: scene.id })}
+              onClick={() => act({ type: 'APPLY_SCENE', sceneId: scene.id })}
               className="glass-panel group w-full cursor-pointer p-5 text-left transition-all hover:scale-[1.02]"
             >
               <div className="mb-3 text-3xl">{scene.icon}</div>

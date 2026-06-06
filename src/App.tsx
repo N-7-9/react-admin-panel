@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { DeviceProvider, useHome } from './context/DeviceContext'
+import { ToastProvider } from './components/ToastProvider'
 import { useSimulatedMqtt } from './hooks/useSimulatedMqtt'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
@@ -10,6 +12,7 @@ import EnergyPanel from './components/EnergyPanel'
 import ScenePanel from './components/ScenePanel'
 import SchedulePanel from './components/SchedulePanel'
 import VoicePanel from './components/VoicePanel'
+import DeviceDetailModal from './components/DeviceDetailModal'
 
 const pageVariants = {
   initial: { opacity: 0, y: 12 },
@@ -25,18 +28,49 @@ const pageTransition = {
 
 function Dashboard() {
   const { state } = useHome()
+  const [mobileSidebar, setMobileSidebar] = useState(false)
 
-  // 启动 MCU 模拟数据流
   useSimulatedMqtt()
 
   const view = state.currentView
 
   return (
     <div className="flex h-screen flex-col">
-      <Header />
-      <div className="flex flex-1 overflow-hidden">
-        <Sidebar />
-        <main className="flex-1 overflow-y-auto p-6">
+      <Header onMenuToggle={() => setMobileSidebar((v) => !v)} />
+
+      <div className="relative flex flex-1 overflow-hidden">
+        {/* 桌面端 Sidebar */}
+        <div className="hidden md:flex">
+          <Sidebar onNavigate={() => {}} />
+        </div>
+
+        {/* 移动端 Sidebar 抽屉 */}
+        <AnimatePresence>
+          {mobileSidebar && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-30 bg-black/40 md:hidden"
+                onClick={() => setMobileSidebar(false)}
+              />
+              <motion.div
+                initial={{ x: -280 }}
+                animate={{ x: 0 }}
+                exit={{ x: -280 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 35 }}
+                className="fixed left-0 top-0 z-40 h-full md:hidden"
+              >
+                <Sidebar onNavigate={() => setMobileSidebar(false)} />
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+
+        {/* 主内容区 */}
+        <main className="flex-1 overflow-y-auto p-4 md:p-6">
+          <DeviceDetailModal />
           <AnimatePresence mode="wait">
             <motion.div
               key={view}
@@ -82,7 +116,9 @@ function Overview() {
 export default function App() {
   return (
     <DeviceProvider>
-      <Dashboard />
+      <ToastProvider>
+        <Dashboard />
+      </ToastProvider>
     </DeviceProvider>
   )
 }
