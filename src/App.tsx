@@ -13,6 +13,7 @@ import ScenePanel from './components/ScenePanel'
 import SchedulePanel from './components/SchedulePanel'
 import VoicePanel from './components/VoicePanel'
 import DeviceDetailModal from './components/DeviceDetailModal'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const pageVariants = {
   initial: { opacity: 0, y: 12 },
@@ -115,10 +116,12 @@ function Overview() {
 
 export default function App() {
   return (
-    <DeviceProvider>
-      <ToastProvider>
-        <Dashboard />
-      </ToastProvider>
-    </DeviceProvider>
+    <ErrorBoundary>
+      <DeviceProvider>
+        <ToastProvider>
+          <Dashboard />
+        </ToastProvider>
+      </DeviceProvider>
+    </ErrorBoundary>
   )
 }
