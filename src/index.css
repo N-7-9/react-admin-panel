@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ===== 全局过渡 ===== */
+* { transition: background-color 0.15s ease, border-color 0.15s ease; }
+
+/* ===== Range slider 重写 ===== */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #38bdf8;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #38bdf8;
+  cursor: pointer;
+  border: none;
+}
+
+/* ===== 设备卡片微交互 ===== */
+.device-card {
+  @apply rounded-xl border border-gray-700/40 bg-surface-200/80 p-4 backdrop-blur-sm
+         transition-all duration-200;
+}
+.device-card:hover {
+  @apply border-gray-600/60 shadow-lg shadow-black/20;
+  transform: translateY(-1px);
+}
+
+/* ===== 玻璃面板 ===== */
+.glass-panel {
+  @apply rounded-2xl border border-white/5 bg-surface-100/40 backdrop-blur-md;
+}
+
+/* ===== 实时指示脉冲 ===== */
+.dot-online  { @apply inline-block h-2 w-2 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.6)]; }
+.dot-offline { @apply inline-block h-2 w-2 rounded-full bg-gray-600; }
